@@ -48,4 +48,4 @@ Choose a new output directory for each run. The runner saves one request CSV, th
 
 Each case starts a fresh three-replica cluster and preloads 64 keys. One client uses eight TCP connections to replica 1 and checks values on reads. Each case schedules 400 requests by default. Use `--requests` to change that count and `--low-rate` or `--load-rates` to change the offered rates. The protocol chart shows dispatch-to-reply latency; the load chart starts the clock at the scheduled arrival, so it includes client-side queueing. The CSV counts wrong or missing values and request errors as failures, and full client queues as drops. Neither failures nor drops enter latency percentiles.
 
-These are single-run, warm-key experiments on one machine, not the paper's hardware baselines, a cache-hit sweep, or a claim about reproduced performance. Timer granularity and competition between the local processes can affect the curves.
+These are single-run, warm-key experiments on one machine, not the paper's hardware baselines.
