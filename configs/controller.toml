@@ -1,0 +1,85 @@
+# Example controller config (TCP)
+
+[network]
+protocol = "tcp"
+bind = "127.0.0.1:4000"
+
+client_protocol = "bincode"
+
+[cache]
+shards = 8
+
+[datastore_manager]
+addr = "127.0.0.1:7777"
+transport = "tcp"  # transport between controller and datastore manager: tcp | rdma
+
+[log]
+capacity = 1024
+batch_size = 32
+batch_timeout_ms = 1
+
+[replication]
+protocol = "multipaxos"      # hermes | raft | craq | zab | multipaxos
+transport = "tcp"            # tcp | udp
+bind = "127.0.0.1:5001"
+peers = [
+  { id = 1, addr = "127.0.0.1:5001" },
+  { id = 2, addr = "127.0.0.1:5002" },
+  { id = 3, addr = "127.0.0.1:5003" },
+]
+
+[multipaxos]
+leader_id = 1
+ballot = 1
+
+[zab]
+leader_id = 1
+
+# Waverunner examples (documentation only; uncomment one complete section).
+# Startup order is: one datastore manager per node, then one controller per node,
+# then the client. The datastore manager must use protocol = "waverunner" and
+# the controller must use mode = "Waverunner". Every node must use the same
+# shard_count and leader_by_shard assignment.
+# The replica transport is UDP in the first example and BF3 DPDK in the second.
+# The host channel and client endpoint remain framed TCP in both modes.
+#
+# mode = "Waverunner"
+# [waverunner]
+# shard_count = 8
+# node_id = 1
+# peers = [
+#   { id = 1, addr = "127.0.0.1:5101" },
+#   { id = 2, addr = "127.0.0.1:5102" },
+#   { id = 3, addr = "127.0.0.1:5103" },
+# ]
+# leader_by_shard = [1, 2, 3, 1, 2, 3, 1, 2]
+# replication_bind = "127.0.0.1:5101"
+# host_bind = "127.0.0.1:6101"       # framed TCP host channel
+# client_bind = "127.0.0.1:4101"     # framed TCP client endpoint
+# transport = "udp"
+# host_channel_capacity = 4096
+#
+# For BF3 DPDK, replace transport above with "bf3-dpdk" and add this section.
+# Build with --features chaapar-smartnic/bf3-dpdk. DPDK EAL arguments are
+# passed to the native worker, and peer_macs must contain every remote peer.
+# These MACs are documentation-only placeholders, not hardware values.
+# [waverunner.dpdk]
+# port_id = 0
+# rx_queue = 0
+# tx_queue = 0
+# queue_count = 4
+# rx_desc = 1024
+# tx_desc = 1024
+# mbuf_count = 8192
+# mbuf_cache_size = 256
+# mtu = 1500
+# eal_args = ["chaapar-controller", "--file-prefix", "chaapar-doc-only"]
+# peer_macs = [
+#   { id = 2, mac = "de:ad:be:ef:00:02" },
+#   { id = 3, mac = "de:ad:be:ef:00:03" },
+# ]
+#
+# A Waverunner client uses mode = "Waverunner", network = "tcp", and exactly
+# one TCP shard_leaders endpoint per shard. Do not mix controller binaries from
+# different protocol versions: Waverunner frame and host-channel changes are
+# not wire-compatible across versions.

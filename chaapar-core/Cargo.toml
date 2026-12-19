@@ -1,0 +1,23 @@
+[package]
+name = "chaapar-core"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+
+[dependencies]
+ahash = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+bytes = { workspace = true }
+spdlog-rs = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+bincode = { workspace = true }
+dashmap = { workspace = true }
+crc32fast = { workspace = true }
+ibverbs = { git = "https://github.com/jonhoo/rust-ibverbs", package = "ibverbs", optional = true, features = ["serde"] }
+
+[features]
+default = []
+rdma = ["dep:ibverbs"]

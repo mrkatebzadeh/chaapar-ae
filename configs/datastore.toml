@@ -1,0 +1,11 @@
+# Example datastore manager config
+
+bind = "127.0.0.1:7777"
+protocol = "tcp"  # transport for host requests: tcp | rdma
+node_id = 2
+
+[backend]
+kind = "memory"              # memory | redis | memcached | tikv
+redis_url = "redis://127.0.0.1/"
+memcached_url = "memcache://127.0.0.1:11211"
+pd_url = "127.0.0.1:2379"

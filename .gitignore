@@ -1,0 +1,10 @@
+/target
+.worktrees/
+bench/client.toml
+client.toml
+run/replica*/chaapar.toml
+run/replica*/server.log
+run/replica*/server.pid
+# Cross build output dirs
+aarch64/
+x86_64/

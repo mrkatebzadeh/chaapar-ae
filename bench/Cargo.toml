@@ -1,0 +1,16 @@
+[package]
+name = "bench"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+
+[dependencies]
+chaapar-client = { path = "../chaapar-client" }
+chaapar-core = { path = "../chaapar-core" }
+chaapar-smartnic = { path = "../chaapar-smartnic" }
+criterion = { workspace = true }
+tokio = { workspace = true }
+
+[[bench]]
+name = "ycsb"
+harness = false

@@ -1,0 +1,14 @@
+# Example client (loadgen) config
+
+network = "tcp"              # tcp | udp | unix | rdma
+client_protocol = "bincode"  # json | bincode
+replicas = ["127.0.0.1:4000"]
+selector = "any"             # any | round_robin | all
+concurrency = 256
+duration_secs = 30
+
+[workload]
+kind = "B"                   # A | B | C
+keyspace = 100000
+value_size = 128
+distribution = "uniform"     # uniform | zipfian | latest
